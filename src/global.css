@@ -1,0 +1,21 @@
+/* src/global.css
+.custom-menu .ant-menu-item:hover {
+  background-color: #38bdf8 !important; /* Light blue hover */
+  /* color: #ffffff !important; */
+/* } */
+
+/* .custom-menu .ant-menu-item-selected {
+  background-color: #2563eb !important; /* Selected item blue */
+  /* color: #ffffff !important; */
+/* }  */
+/* Change background and text color on hover for menu items */
+.custom-menu .ant-menu-item:hover {
+  background-color: #2563eb !important; /* a blue shade */
+  color: white !important;
+}
+
+/* Optional: change color of selected menu item */
+.custom-menu .ant-menu-item-selected {
+  background-color: #1e40af !important; /* a darker blue */
+  color: white !important;
+}

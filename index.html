@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    <link type="text/css" rel="stylesheet" href="gui/css/editor.min.css" media="screen" />
+  <script src="gui/lib/promise-1.0.0.min.js"></script>
+  <script src="gui/gui.nocache.js"></script>
+  
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/kekule/dist/themes/default/kekule.css" />
+  <script src="https://cdn.jsdelivr.net/npm/kekule/dist/kekule.min.js"></script>
+  <script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script><!--script for 3d mol js -->
+  <script>
+    window.interactWithFrame = function(){
+      document.body.style.background="lightgreen";
+    };
+    window.addEventListener("message",function(event){
+      try{
+        var externalCall=JSON.parse(event.data);
+        marvin.onReady(function(){
+          marvin.sketcherInstance[externalCall.method].apply(marvin.sketcherInstance, externalCall.args);
+        });
+      }catch(e){
+        console.log(e);
+        
+      }
+    },false);
+    function sketchOnLoad(){
+      if(marvin.sketch.isSupported()){
+        marvin.sketcherInstance= new marvin.sketch("sketch");
+      }else{
+        alert("Cannot initiate sketcher. Current browser may not support HTML5 canvas or may run in compatibility Mode.");
+      }
+    }
+  </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

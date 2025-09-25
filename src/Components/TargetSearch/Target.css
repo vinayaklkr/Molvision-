@@ -1,0 +1,38 @@
+/* Target.css
+.target-container {
+  position: relative;
+}
+
+.target-container::before {
+  content: "";
+  background: url("/watermark.png") no-repeat center center;
+  background-size: 50%; /* Adjust size as needed */
+  /* opacity: 0.05; /* Adjust transparency */
+  /* position: absolute;
+  top: 0; */
+  /* left: 0; */
+  /* width: 100%;
+  height: 100%;
+  z-index: 0; */
+  /* pointer-events: none; */
+/* } */ 
+
+.target-container {
+  position: relative;
+  min-height: 80vh; /* or 100vh depending on your design */
+}
+
+.target-container::before {
+  content: "";
+  background: url("/watermark.png") no-repeat center center;
+  background-size: contain; /* or 50%, 60% as needed */
+  opacity: 0.05; /* Keep transparency */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
